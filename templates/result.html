@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindIndex | Result</title>
+    {% include 'common/mylinks.html' %}
+</head>
+<body>
+    <div class="container-fluid">
+        {% include 'common/header.html' %}
+        <div class="row main" style="min-height: 100px; width: 1300px; margin-left: 100px;">
+            <div class="row" style="min-height: 100px; margin-top: 20px; background-color: navy; margin-left: 50px; width: 1200px; border-radius: 10px;">
+                <center><h3 style="background-color: rgb(221, 238, 239); margin-top: 15px; border-radius: 10px; width: 400px; height: 50px;">{%set marks=session.get("total_marks")%}
+                    <p style="padding: 5px;">Your Assessment Score: {{marks}}</p>
+                </h3></center><hr>
+                <center>
+                {% if marks>=0 and marks<=10 %}
+                    <p><b style="color: rgb(17, 255, 0);">Congratulations! You are mentally fit enjoy your life.</b></p>
+                {% elif marks>=10 and marks<=25 %}
+                    <p><b style="color: white;">Your current state indicates<u style="color: rgb(17, 255, 0);">Level 1: Initial Signs -- Mild Stress or Low Mood.</u> <br>
+                     Scroll down to explore simple and effective ways to boost your mental well-being based on your level</b></p>
+                {% elif marks>=25 and marks<=40 %}
+                    <p><b style="color: white;">You fall under<u style="color: rgb(255, 187, 0);">Level 2 : Moderate Impact -- Feeling Emotionally Overwhelmed.</u><br>
+                    Scroll down to find supportive strategies tailored to help you regain balance and emotional strength.</b></p>
+                {% else %}
+                    <p><b style="color: white;">Your current mental health state is<u style="color: red;">Level 3 : Extreme Impact -- Emotional Distress or Crisis.</u><br>
+                     Keep scrolling to find immediate resources and professional guidance to help you through this.</b></p>
+                {% endif %}</center>
+            </div>
+            {% include 'radvice.html' %}
+        </div>
+        {% include 'common/footer.html' %}
+    </div>
+</body>
+</html>

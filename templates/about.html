@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindIndex | About</title>
+    {% include 'common/mylinks.html' %}
+</head>
+<body style="background-color: rgb(255,235,238);">
+    <div class="container-fluid">
+        {% include 'common/header.html' %}
+        <div class="row main">
+            <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000" style="margin: 0px; padding: 0px;">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="{{url_for('static',filename='images/about.jpg')}}" class="d-block w-100" height="650px">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="{{url_for('static',filename='images/about2.jpg')}}" class="d-block w-100" height="650px">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="{{url_for('static',filename='images/about3.webp')}}" class="d-block w-100" height="650px">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div><br>
+        <div class="card mb-3" style="max-width: 100%;background-color: rgb(255,235,238); border-radius: 50px;"><div class="shadow shadow-lg bg-body" style="border-radius: 50px; padding: 9px;">
+                <div class="row g-0" style="border-radius: 50px; max-width: 100%;">    
+                    <div class="col-md-8">
+                        <div class="card-body" style="background-color:  rgb(221, 238, 239); border-radius: 50px;">
+                            <h2 class="card-title" style="background-color: navy; color: white; border-radius: 50px; text-align: center; padding: 20px;"><b>About Us</b></h2><hr>
+                            <p class="card-text"><b>MindIndex</b> is a mental health self-reflection platform developed as a <b>college project</b> by a team of four students with a shared goal, 
+                            to create a simple and accessible tool that helps people better understand their mental and emotional well-being.
+                            We believe that the first step toward mental wellness is self-awareness. This platform offers a set of thoughtfully designed, 
+                            non-clinical questions to help users reflect on their current state of mind. After completing the questionnaire, 
+                            users receive a basic overview of their emotional patterns along with general tips that may help them manage everyday stress and emotions more mindfully.    
+                            <b>It's important to note that this website is not created by mental health professionals and is not intended for diagnosis or treatment</b>. 
+                            It is a preliminary tool meant to <b>encourage early self-reflection</b> and guide users to seek help from trusted individuals or licensed professionals when needed.
+                            Our aim is to promote mental health awareness in a <b>safe, private and judgment-free environment</b>. Through this project, 
+                            we hope to empower individuals to recognize their feelings and if necessary, take meaningful steps toward better mental health.
+                            Your journey matters and every step counts.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" class="shadow shadow-lg bg-body" style="max-height: 300px; border-radius: 50px;">
+                        <img src="{{url_for('static',filename='images/aboutus.webp')}}" class="img-fluid rounded-start" style="height: 300px; margin-left: 100px; margin-top: 20px;">
+                    </div>
+                </div>
+            </div></div>
+            <div class="card mb-3" style="max-width: 100%;background-color: rgb(255,235,238); border-radius: 50px;"><div class="shadow shadow-lg bg-body" style="border-radius: 50px; padding: 9px;">
+                <div class="row g-0" style="border-radius: 50px; max-width: 100%;"> 
+                    <div class="col-md-4" class="shadow shadow-lg bg-body" style="max-height: 300px; border-radius: 50px;">
+                        <img src="{{url_for('static',filename='images/choose.jpg')}}" class="img-fluid rounded-start" style="height: 400px; margin-left: 0px; margin-top: 30px; width: 500px;">
+                    </div>   
+                    <div class="col-md-8">
+                        <div class="card-body" style="background-color:  rgb(221, 238, 239); border-radius: 50px;">
+                            <h2 class="card-title" style="background-color: navy; color: white; border-radius: 50px; text-align: center; padding: 20px;"><b>Why Choose Us ?</b></h2><hr>
+                            <p class="card-text">At <b>MindIndex</b>, we provide a simple and supportive space to help you begin understanding your mental and emotional well-being. <br>Our platform offers:
+                            <li><b>Basic Self-Reflection Questionnaires:</b><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Thoughtfully designed questions to help you reflect on your mood, emotions, and general mental state.</li>
+                            <li><b>Non-Clinical Results:</b><br> 
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Simple, easy-to-understand summaries based on your answers—meant to increase awareness, not diagnose.</li>
+                            <li><b>General Tips and Advice:</b><br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Basic, research-informed suggestions for managing stress, improving mood, and supporting emotional balance.</li>
+                            <li><b>Private and Anonymous Use:</b><br> 
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Your responses are never shared, ensuring a safe space to explore how you're feeling.</li>
+                            We're not doctors-we're here to help you take the <b>first step</b> in your mental wellness journey.</p>
+                        </div>           
+                    </div><br>
+                    </div>
+            </div></div>
+            <div class="card mb-3" style="max-width: 100%;background-color: rgb(255,235,238); border-radius: 50px;"><div class="shadow shadow-lg bg-body" style="border-radius: 50px; padding: 9px;">
+                <div class="row g-0" style="border-radius: 50px; max-width: 100%;">    
+                    <div class="col-md-8">
+                        <div class="card-body" style="background-color:rgb(221, 238, 239); border-radius: 50px;">
+                            <h2 class="card-title" style="background-color: navy; color: white; border-radius: 50px; text-align: center; padding: 20px;"><b>Features</b></h2><hr>
+                            <p class="card-text">Explore the key features of our platform designed to support self-reflection, provide simple mental wellness insights,
+                             and guide you—privately and compassionately—on your mental health journey.
+                            <li><b>Self-reflection questionnaire </b>to assess current emotional well-being.</li>
+                            <li><b>Instant, non-diagnostic feedback</b> based on user responses.</li>
+                            <li>100% <b>private and anonymous</b>—no data is stored or shared.</li>
+                            <li>Emergency <b>mental health helplines</b> provided for immediate support.</li>
+                            <li><b>Advice categorized</b> into Initial, Moderate, and Extreme levels.</li>
+                            <li><b>Created for awareness</b>, not as a professional diagnostic tool</li></p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" class="shadow shadow-lg bg-body" style="max-height: 300px; border-radius: 50px;">
+                        <img src="{{url_for('static',filename='images/features.jpg')}}" class="img-fluid rounded-start" style="height: 300px; margin-left: 100px; margin-top: 50px;">
+                    </div>
+                </div>
+            </div></div>
+        {% include 'common/footer.html' %}
+    </div>
+</body>
+</html>

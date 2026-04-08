@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindIndex | Advice</title>
+    {% include 'common/mylinks.html' %}
+</head>
+<body style="background-color: rgb(255,235,238);">
+    <div class="container-fluid">
+        {% include 'common/header.html' %}
+        <h1 style="margin-top: 50px;background-color: navy; color: white; border-radius: 50px; text-align: center; padding: 20px;"><b>General Advices</b></h1>
+        <div class="row row-cols-1 row-cols-md-3 g-4" style="margin-top: 50px; margin-bottom: 50px;">
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{{url_for('static',filename='images/talk.jpg')}}" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">💬Talk About Your Feelings</h5>
+                        <p class="card-text">Talking about your emotions can help you process and understand them better. It reduces feelings of 
+                        isolation and gives you a fresh perspective. Opening up to someone you trust can be the first step toward healing. Remember,
+                        it’s okay not to be okay.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{{url_for('static',filename='images/stayactive.png')}}" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">🚶Stay Active</h5>
+                        <p class="card-text">Regular physical activity boosts your mood by releasing endorphins—the brain’s natural feel-good chemicals.
+                        It also helps reduce anxiety, depression, and stress. You don’t need intense workouts; even a brisk walk or dancing at home helps. 
+                        Movement keeps both your body and mind healthier.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{{url_for('static',filename='images/eatwell.jpg')}}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">🍎 Eat Well</h5>
+                        <p class="card-text"> A nutritious and balanced diet supports brain function and emotional well-being. Avoid excess sugar, 
+                        caffeine, or junk food, which can worsen mood swings or anxiety. Include fruits, vegetables, whole grains, and proteins. 
+                        What you eat can influence how you feel.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{{url_for('static',filename='images/sleep.jpg')}}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">😴 Prioritize Sleep</h5>
+                        <p class="card-text">Sleep plays a critical role in emotional regulation and mental clarity. Poor sleep can increase irritability, 
+                        stress, and depression. Aim for consistent bedtime routines and limit screen time before bed. A well-rested mind is more resilient 
+                        and focused</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{{url_for('static',filename='images/takebreak.png')}}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">⏸️ Take Regular Breaks</h5>
+                        <p class="card-text"> Breaks help prevent burnout and reduce cognitive fatigue. Whether you’re studying, working, or scrolling online, 
+                        stepping away for a few minutes refreshes your mind. Use this time to stretch, breathe, or simply rest. Short pauses can improve 
+                        productivity and mental health.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{{url_for('static',filename='images/mindfulness.png')}}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">🧘 Practice Mindfulness</h5>
+                        <p class="card-text">Mindfulness helps you stay present and reduce overthinking or anxiety. Practicing meditation, deep 
+                        breathing, or simply focusing on your surroundings can create calm. Even five minutes a day can make a difference. It 
+                        helps you respond instead of react to stress.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{{url_for('static',filename='images/unhealthy.jpg')}}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">🚫 Avoid Unhealthy Coping</h5>
+                        <p class="card-text">Using substances like alcohol or drugs to escape emotions might feel helpful in the moment, but it 
+                        worsens mental health in the long run. Seek healthier outlets like journaling, art, or talking to someone. True coping 
+                        brings relief, not more problems.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{{url_for('static',filename='images/boundaries.jpg')}}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">🛑 Set Healthy Boundaries</h5>
+                        <p class="card-text">Learning to say “no” helps protect your time, energy, and peace of mind. Boundaries reduce stress from 
+                        overcommitment and unhealthy relationships. It’s not selfish—it’s self-care. Prioritizing your needs is essential for long-term 
+                        emotional well-being.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{{url_for('static',filename='images/socialmedia.jpg')}}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">📵 Limit Social Media</h5>
+                        <p class="card-text">Spending too much time online can lead to comparison, low self-esteem, and negative thinking. Be mindful 
+                        of how certain content affects your mood. Set time limits or take breaks when needed. Real life deserves more of your focus 
+                        than filtered screens.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col"></div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{{url_for('static',filename='images/seekhelp.jpg')}}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">🤝 Seek Help When Needed</h5>
+                        <p class="card-text">If things feel overwhelming, don’t hesitate to seek help. Friends and family can offer support, but 
+                        professionals like counselors or therapists provide expert guidance. Reaching out isn’t weakness—it’s strength. You don’t 
+                        have to go through tough times alone.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col"></div>
+        </div>
+        {% include 'common/footer.html' %}
+    </div>
+</body>
+</html>

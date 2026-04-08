@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindIndex | Mr. Akash Chaturvedi</title>
+    {% include 'common/mylinks.html' %}
+</head>
+<body>
+    <div class="container-fluid">
+        {% include 'common/header.html' %}
+        <div class="container-fluid">
+            <div class="row 1" style="margin-top: 50px;">
+            <h1 style="text-align: center;"><b>Mr. Akash Chaturvedi</b></h1>
+            <h3 style="text-align: center;">Pursuing Masters of Computer Applications</h3>   
+            </div><hr>
+            <div class="row" style="margin-top: 50px;">
+                <div class="col-sm-4">
+                <center><h2><b><u>About</u></b></h2>
+                <p> I belong to varanasi. I am a goal oriented and hard working person. I am pursuing my Post Graduation in 
+                Masters of Computer Applications from SMS College Varanasi. I have completed my graduation in Bachelors of Computer Applications from 
+                Swami Vivekanand Subharti University Meerut. I am a fresher. I have basic knowledge in C, Java, HTML, CSS, Javascript, SQL and good knowledge in Python.</p></center>
+                </div>
+                <div class="col-sm-4">
+                <center><img src="{{url_for('static',filename='images/akash.jpg')}}" style="border-radius: 100%; height: 300px; width: 300px; margin-bottom: 50px; margin-left: 80px;"/></center>
+                </div>
+                <div class="col-sm-4">
+                <center><h2><b><u>Contact</u></b></h2>
+                    <h4>Email-Id:</h4>
+                    <p>akash2002ak@gmail.com</p>
+                    <h4>Mobile No:</h4>
+                    <p>9335921729</p>
+                    <h4>Address:</h4>
+                    <p>Varanasi, U.P.</p></center>
+                </div>
+            </div>
+        </div>
+        {% include 'common/footer.html' %}
+    </div>
+</body>
+</html>

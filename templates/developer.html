@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindIndex | Developer</title>
+    {% include 'common/mylinks.html' %}
+</head>
+<body style="background-color:rgb(255, 235, 238);">
+    <div class="container-fluid">
+        {% include 'common/header.html' %}
+        <div class="row main developer details" style="min-height: 500px; padding: 50px;margin: 50px;">
+            <div class="col-sm-3">
+                <div class="card" style="width: 18rem;">
+                    <img src="{{url_for('static',filename='images/akash.jpg')}} " class="card-img-top">
+                    <div class="card-body"><center>
+                        <h3 class="card-title">Akash Chaturvedi</h3><hr>
+                        <p class="card-text"><b>MCA</b> from School Of Management Sciences Varanasi, U.P. <br> <b>BCA</b> from Swami Vivekanand Subharti University Meerut, U.P.</p><hr>
+                        <a href="{{url_for('open_akash')}}" class="btn btn-primary">More Details</a></center>
+                    </div>
+                </div>  
+            </div>
+            <div class="col-sm-3">
+                <div class="card" style="width: 18rem;">
+                    <img src="{{url_for('static',filename='images/ishita.jpg')}} " class="card-img-top" style="height: 350px;">
+                    <div class="card-body"><center>
+                        <h3 class="card-title">Ishita Jaiswal</h3><hr>
+                        <p class="card-text"><b>MCA</b> from School Of Management Sciences Varanasi, U.P. <br> <b>B.Com</b> from Mahatama Gandhi Kashi Vidyapith Varanasi, U.P.</p><hr>
+                        <a href="{{url_for('open_ishita')}}" class="btn btn-primary">More Details</a></center>
+                    </div>
+                </div>  
+            </div>
+            <div class="col-sm-3">
+                <div class="card" style="width: 18rem;">
+                    <img src="{{url_for('static',filename='images/saurabh.jpg')}} " class="card-img-top" style="height: 350px;">
+                    <div class="card-body"><center>
+                        <h3 class="card-title">Saurabh Kr. Singh</h3><hr>
+                        <p class="card-text"><b>MCA</b> from School Of Management Sciences Varanasi, U.P. <br> <b>B.Sc (Physics)</b> from Veer Kunwar Singh University Ara, Bihar</p><hr>
+                        <a href="{{url_for('open_saurabh')}}" class="btn btn-primary">More Details</a></center>
+                    </div>
+                </div>  
+            </div>
+            <div class="col-sm-3">
+                <div class="card" style="width: 18rem;">
+                    <img src="{{url_for('static',filename='images/shubi.jpg')}} " class="card-img-top" style="height: 350px;">
+                    <div class="card-body"><center>
+                        <h3 class="card-title">Shubham Priya</h3><hr>
+                        <p class="card-text"><b>MCA</b> from School Of Management Sciences Varanasi, U.P. <br> <b>B.Sc (Maths)</b> from Magadh University Gaya, Bihar</p><hr>
+                        <a href="{{url_for('open_shubi')}}" class="btn btn-primary">More Details</a></center>
+                    </div>
+                </div>  
+            </div>
+        </div>
+        {% include 'common/footer.html' %}
+    </div>
+</body>
+</html>

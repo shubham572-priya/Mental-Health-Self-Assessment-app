@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindIndex | Assessment</title>
+    {% include 'common/mylinks.html' %}
+    <style>
+        .err{
+            color: red;
+        }
+    </style>
+    <script>
+        $(document).ready(function(){
+            $("#tbtn").click(function(){
+                var status=true,name,email,age;
+                //readng values from form controls
+                name=$("#tname").val().trim();
+                email=$("#temail").val().trim();
+                age=$("#tage").val().trim();
+                //Remove old error messages
+                $(".err").remove();
+                //validating the form fields
+                if(name.length==0){
+                    $("#tname").after("<span class='err'>Please enter your name </span>");
+                    status=false;
+                }
+                else if(name.length<2){
+                    $("#tname").after("<span class='err'>Please enter your valid name </span>");
+                    status=false;
+                }
+                //validate email
+                if(email.length==0)
+                {
+                    $("#temail").after("<span class='err'>Please enter your email.</span>");
+                    status=false;
+                }
+                //validate gender
+                if($("#rdbm").prop("checked")==false && $("#rdbf").prop("checked")==false){
+                     $("#spgen").after("<br><span class='err'>Please select your gender</span>");
+                    status=false;
+                }
+                 //validate age
+                if(age==0)
+                {
+                    $("#tage").after("<span class='err'>Please enter your valid age.</span>");
+                    status=false;
+                }
+                else if(age<0){
+                    $("#tage").after("<span class='err'>Please enter your valid age. </span>");
+                    status=false;
+                }
+                else if(age<11){
+                    $("#tage").after("<span class='err'>Please enter your valid age. </span>");
+                    status=false;
+                }
+                return status;
+            });
+        });
+    </script>
+    <style>
+        input,textarea
+        {
+            width: 100%;
+            margin: 8px 0px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        {% include 'common/header.html' %}
+        <div class="row main m-2" style="min-height: 400px;background-color:#f9ebea;">
+           <div class="col-sm-5 p-3" >
+              <img src="{{url_for('static',filename='images/assessment.jpg')}}" width="100%" height="500px" style="margin-top:0px;" />
+           </div>
+           <div class="col-sm-7 p-1 pt-5" style="background-color: azure;">
+            <div class="row">
+            <div class="col-sm-1"></div>
+            <div class="col-sm-10">
+               <h2 style="text-align: center;"><b>Assessment</b></h2>
+                <hr>
+                <form action="rassessment" method="post">
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="tname" name="Name" placeholder="Enter Your Name" required>
+                        <label for="floatingInput">Name</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" id="temail" name="EmailId" placeholder="name@example.com" required>
+                        <label for="floatingInput">Email address</label>
+                    </div>
+                    <label style="font-size: 20px;"><b>&nbsp;&nbsp;Gender:</b></label><br>&nbsp;<input type="radio" name="Gender" id="rdbm" value="Male" style="height: 20px; width: 20px;"/>&nbsp;<label style="font-size: 17px;"><b>Male</b></label> &nbsp;
+                    <input type="radio" id="rdbf" value="Female" name="Gender" style="height: 20px; width: 20px;"/><span id="spgen">&nbsp;<label style="font-size: 17px;"><b>Female</b></label></span>
+                    <div class="form-floating mb-3">
+                        <input type="number" class="form-control" id="tage" name="Age" placeholder="Enter Your Age" required>
+                        <label for="floatingInput">Age</label>
+                    </div><hr>
+                    <center><input type="submit" class="btn btn-primary" id="tbtn" style="background-color: navy; border-radius: 10px; padding: 10px; border-color: black; width: 250px;" value="Start Assessment" />
+                    </center>
+                </form>
+            </div>
+            <div class="col-sm-1"></div>
+            </div>
+           </div>
+        </div>
+        {% include 'common/footer.html' %}
+    </div>
+</body>
+</html>

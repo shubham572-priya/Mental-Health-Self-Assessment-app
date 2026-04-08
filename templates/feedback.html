@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindIndex | Feedback5</title>
+    {% include 'common/mylinks.html' %}
+    <style>
+        .err{
+            color: red;
+        }
+    </style>
+    <script>
+        $(document).ready(function(){
+            $("#tbtn").click(function(){
+                var status=true,name,email,feedback;
+                //readng values from form controls
+                name=$("#tname").val().trim();
+                email=$("#temail").val().trim();
+                feedback=$("#tfeedback").val().trim();
+                //Remove old error messages
+                $(".err").remove();
+                //validating the form fields
+                if(name.length==0){
+                    $("#tname").after("<span class='err'>Please enter your name </span>");
+                    status=false;
+                }
+                else if(name.length<2){
+                    $("#tname").after("<span class='err'>Please enter your valid name </span>");
+                    status=false;
+                }
+
+                //validate email
+                if(email.length==0)
+                {
+                    $("#temail").after("<span class='err'>Please enter your email.</span>");
+                    status=false;
+                }
+
+                //validate gender
+                if($("#rdbm").prop("checked")==false && $("#rdbf").prop("checked")==false){
+                     $("#spgen").after("<br><span class='err'>Please select your gender</span>");
+                    status=false;
+                }
+
+                 //validate feedback
+                if(feedback.length==0){
+                    $("#tfeedback").after("<span class='err'>Please enter your feedback</span>");
+                    status=false;
+                }
+                else{
+                    var wc=getWordCount(feedback);
+                    if(wc<10){
+                        $("#tfeedback").after("<span class='err'>Please enter your feedback in detail</span>");
+                    status=false;
+                    }
+                }
+                return status;
+            });
+        });
+        function getWordCount(sent)
+        {
+            var x,wcount=0,ch;
+            for(x=0;x<sent.length;x++){
+                ch=sent.charAt(x);
+                if(ch==' '|| ch==',' || ch=='?' || ch==';' ||ch=='!' || ch=='.'){
+                    wcount++;
+                }
+            }
+            return wcount;
+        }
+    </script>
+    <script>
+        // jquery ajax code to refresh captcha
+        $(document).ready(function(){
+            $("#refreshicon").click(function(){
+                //AJAX call
+                $.get("getnew_captcha",null,function(data){
+                    $("#imgcaptcha").attr("src","/static/captcha_file/"+data);
+                });
+            });
+        });
+    </script>
+    <style>
+        input,textarea
+        {
+            width: 100%;
+            margin: 8px 0px;
+        }
+    </style>
+</head>
+<body style="background-color:rgb(255, 235, 238);">
+    <div class="container-fluid">
+        {% include 'common/header.html' %}
+       <div class="row main m-2" style="min-height: 400px;background-color: black; border-radius: 50px;">
+           <div class="col-sm-5 p-3" >
+              <img src="{{url_for('static',filename='images/feedback.jpg')}}" width="525px" height="710px" style="border-radius: 50px; margin-right: 20px;"/>
+           </div>
+           <div class="col-sm-7 p-1 pt-5" style="background-color: rgb(221, 238, 239); border-radius: 50px;">
+                <div class="row">
+                <div class="col-sm-1"></div>
+                <div class="col-sm-10">
+                <h2 style="text-align: center;"><b>Feedback</b></h2>
+                    <hr>
+                    <form action="/save_feedback" method="post">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="tname" name="Name" placeholder="Enter Your Name" required>
+                            <label for="floatingInput">Name</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control" id="temail" name="EmailId" placeholder="name@example.com" required>
+                            <label for="floatingInput">Email address</label>
+                        </div>
+                        <label style="font-size: 20px;"><b>&nbsp;&nbsp;Gender:</b></label><br>&nbsp;<input type="radio" name="Gender" id="rdbm" value="Male" style="height: 20px; width: 20px;"/>&nbsp;<label style="font-size: 17px;"><b>Male</b></label> &nbsp;
+                        <input type="radio" id="rdbf" value="Female" name="Gender" style="height: 20px; width: 20px;"/><span id="spgen">&nbsp;<label style="font-size: 17px;"><b>Female</b></label></span>
+                        <div class="mb-3"><br>
+                            <label for="exampleFormControlTextarea1" class="form-label" style="font-size: 20px;"><b>&nbsp;&nbsp;Your Feedback:</b></label>
+                            <textarea class="form-control" name="Feedback" id="tfeedback" rows="6" placeholder="Please enter your feedback or query here" style="resize: none;" ></textarea>
+                        </div>
+                        <!-- Start Captcha -->
+                         <div class="row">
+                            <div class="col-sm-6">
+                                <input type="text" placeholder="Type captcha code here" class="form-control" style="height: 50px;" name="tcaptcha" required/>
+                            </div>
+                            <div class="col-sm-6">
+                                <span class="form-control">
+                                    <img src="/static/captcha_file/{{captcha_img_name}}" width="70%" height="35px" id="imgcaptcha"/>
+                                    <i class="bi bi-arrow-clockwise" id="refreshicon" style="font-size: 28px; color: brown; margin-left: 15px; cursor: pointer;" title="Refresh Code"></i>
+                                </span>
+                            </div>
+                         </div><hr>
+                         <!-- End Captcha -->
+                        <center><input type="submit" class="btn btn-primary" id="tbtn" style="background-color: navy; border-radius: 10px; padding: 10px; border-color: black; width: 250px;" value="Submit Feedback" />
+                        </center>
+                    </form>
+                    {% if msg %}
+                        <p class="bg-warning text-white h6 text-center mt-5 p-3">{{msg}}</p>
+                    {% endif %}
+                </div>
+                <div class="col-sm-1"></div>
+                </div>
+           </div>
+        </div>
+        {% include 'common/footer.html' %}
+</body>
+</html>

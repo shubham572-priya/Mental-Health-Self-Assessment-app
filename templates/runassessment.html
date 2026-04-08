@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindIndex | RunAssessment</title>
+    {% include 'common/mylinks.html' %}
+    <script>
+        $(document).ready(function () {
+            // Initially disable the button
+            $("#nextBtn").prop("disabled", true);
+            // Enable button only if any radio option is selected
+            $("input[name='op']").on('change', function () {
+                // Check if any option is selected
+                if ($("input[name='op']:checked").length > 0) {
+                    $("#nextBtn").prop("disabled", false); // Enable button
+                } else {
+                    $("#nextBtn").prop("disabled", true);  // Disable again if nothing selected
+                }
+            });
+        });
+</script>
+</head>
+<body>
+    <div class="container-fluid">
+        {% include 'common/header.html' %}
+        <div class="row main" style="min-height: 600px; background-color: rgb(255,235,238);">
+            <div class="col-sm-1 p-2" style="margin-left: 400px; margin-top: 100px;width: 700px;">
+                <h1 style="color: navy;"><strong><u>QUESTIONNAIRE FOR ASSESSMENT</u></strong></h1>
+            </div>
+            <div class="col-sm-10 p-3" style="background-color: lightblue; max-height: 350px; margin-top: 50px; margin-bottom: 150px; margin-left: 130px; border-radius: 50px;">
+                <!-- Start Progress bar -->
+                <div class="progress" style="margin-top: 30px;">
+                <div class="progress-bar" role="progressbar" style="width: {{per}}%" aria-valuenow="{{per}}" aria-valuemin="0" aria-valuemax="100">{{per | round | int}}%</div>
+                </div>
+                <!-- End Progress Bar -->
+                <!-- Start assessment -->
+                <form action="process_assessment" method="post">
+                    <p style="font-size: 24px; margin: 20px;">
+                        <strong>QNo. {{cqno}}: </strong>{{data.Question}}
+                    </p>
+                    <p style="font-size: 22px; margin: 20px;">
+                        <table class="tbl table table-stripped">
+                            <tr>
+                                <td>
+                                    <strong>(A)</strong>
+                                    <input type="radio" name="op" value="0" class="form-check-input" style="border: 2px solid navy;font-size: 20px;">
+                                    &nbsp;&nbsp;&nbsp;{{data.Option1}}
+                                </td>
+                                <td>
+                                    <strong>(B)</strong>
+                                    <input type="radio" name="op" value="1" class="form-check-input" style="border: 2px solid navy;font-size: 20px;">
+                                    &nbsp;&nbsp;&nbsp;{{data.Option2}}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>(C)</strong>
+                                    <input type="radio" name="op" value="2" class="form-check-input" style="border: 2px solid navy;font-size: 20px;">
+                                    &nbsp;&nbsp;&nbsp;{{data.Option3}}
+                                </td>
+                                <td>
+                                    <strong>(D)</strong>
+                                    <input type="radio" name="op" value="3" class="form-check-input" style="border: 2px solid navy;font-size: 20px;">
+                                    &nbsp;&nbsp;&nbsp;{{data.Option4}}
+                                </td>
+                            </tr>
+                        </table>
+                        {% if total_qcount==cqno %}
+                            {% set btntext="Submit Assessment" %}
+                        {% else %}
+                            {% set btntext="Next" %}
+                        {% endif %}
+                        <input type="submit" id="nextBtn" name="btn" value="{{btntext}}" class="btn btn-primary btn-lg" disabled />
+                    </p>
+                </form>
+            <!-- End Assessment -->
+            </div>
+            <div class="col-sm-1"></div>
+        </div>
+        {% include 'common/footer.html' %}
+    </div>
+</body>
+</html>

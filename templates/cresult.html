@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindIndex | Result</title>
+    {% include 'common/mylinks.html' %}
+</head>
+<body style="background-color:rgb(255, 235, 238);">
+    <div class="container-fluid">
+        {% include 'common/header.html' %}
+        <div class="container-fluid" style="background-color: navy; text-align: center; color: white; margin-top: 20px; padding: 10px; border-radius: 50px;">
+            <h1>Category Wise Result Graph</h1>
+        </div>
+        <center>
+            <div class="row main" style="min-height: 400px;">
+                <div class="col-sm-12" style="margin-top: 20px;">
+                    <img src="{{url_for('static',filename='graph/mental_pie.png')}}" style="width: 900px; height: 600px;"/>
+                </div>
+            </div>
+        </center>
+        <center>
+            <div class="row" style="margin-top: 20px;">
+                <div class="col-sm-12" style="margin-bottom: 20px;">
+                    <img src="{{url_for('static',filename='graph/mental_bar.png')}}" style="width: 900px; height: 600px;"/>
+                </div>
+            </div>
+        </center>
+        {% include 'common/footer.html' %}
+    </div>
+</body>
+</html>

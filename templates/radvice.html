@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindIndex | Advice</title>
+    {% include 'common/mylinks.html' %}
+</head>
+<body style="background-color:  rgb(255,235,238);">
+    <div class="container-fluid">
+        <div class="row main" style="margin-top: 20px;">
+            <h1 style="background-color: navy; padding: 20px; text-align: center; color: white;">Mental Health Support : Step-by-Step Guidance</h1>
+            <center><p style="margin-top: 10px;"><b>Everyone experiences emotional ups and downs. This guide is divided into three levels to help you understand what kind of support may be helpful based on how you’re currently feeling.</b></p></center>
+        </div>
+        <!-- Level 1 -->
+        <div class="card mb-3" style="max-width: 100%; max-height: 400px;border-radius: 50px;"><div class="shadow shadow-lg bg-body" style="border-radius: 50px; padding: 9px;">
+            <div class="row g-0" style="border-radius: 50px;">
+                <div class="col-md-4" class="shadow shadow-lg bg-body" style="max-height: 300px; border-radius: 50px;">
+                    <img src="{{url_for('static',filename='images/advice.png')}}" class="img-fluid rounded-start" style="height: 355px; width: 350px; margin-left: 30px;">
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body" style="background-color: rgb(205, 250, 201); border-radius: 50px;">
+                        <h3 class="card-title" style="background-color: rgb(37, 131, 30); color: white; border-radius: 50px; text-align: center; padding: 10px;"><b>Level 1 : Initial Signs – Mild Stress or Low Mood</b></h3><hr>
+                        <p class="card-text">You may feel a <b>little off, tired, or emotionally drained</b> from daily life.
+                        <h4>What You Can Do:</h4>
+                        <li>Acknowledge your feelings instead of ignoring them.</li>
+                        <li>Take short breaks to relax and breathe.</li>
+                        <li>Limit social media and screen time.</li>
+                        <li>Get light physical activity like walking or stretching.</li>
+                        <li>Write down 3 things you’re grateful for daily.</li>
+                        <li>Maintain a healthy sleep and eating routine.</li></p>
+                    </div>
+                </div>
+            </div>        
+        </div></div>
+        <!-- Level 2 -->
+        <div class="card mb-3" style="max-width: 100%; max-height: 400px;border-radius: 50px;"><div class="shadow shadow-lg bg-body" style="border-radius: 50px; padding: 9px;">
+            <div class="row g-0" style="border-radius: 50px;">  
+                <div class="col-md-8">
+                    <div class="card-body" style="background-color: rgb(241, 249, 160); border-radius: 50px;">
+                        <h3 class="card-title" style="background-color: rgb(255, 187, 0); color: white; border-radius: 50px; text-align: center; padding: 10px;"><b>Level 2 : Moderate Impact – Feeling Emotionally Overwhelmed</b></h3><hr>
+                        <p class="card-text"><p>You might feel <b>persistently anxious, irritable, or emotionally stuck</b>
+                        <h4>What You Can Do:</h4>
+                        <li>Journal your thoughts to release mental clutter.</li>
+                        <li>Talk to someone you trust—friend, teacher, or family.</li>
+                        <li>Practice breathing exercises or mindfulness for 5–10 minutes.</li>
+                        <li>Set personal boundaries to protect your mental space.</li>
+                        <li>Limit exposure to negative or overwhelming content.</li>
+                        <li>Take a mental health day if you need to reset.</li></p>
+                    </div>
+                </div>
+                <div class="col-md-4" class="shadow shadow-lg bg-body" style="max-height: 300px; border-radius: 50px;">
+                    <img src="{{url_for('static',filename='images/advice2.png')}}" class="img-fluid rounded-start" style="height: 355px; width: 354px; margin-left: 30px; margin-top: 15px;">
+                </div>
+            </div>        
+        </div></div>
+        <!-- Level 3 -->
+        <div class="card mb-3" style="max-width: 100%; max-height: 400px;border-radius: 50px;"><div class="shadow shadow-lg bg-body" style="border-radius: 50px; padding: 9px;">
+            <div class="row g-0" style="border-radius: 50px;">
+                <div class="col-md-4" class="shadow shadow-lg bg-body" style="max-height: 300px; border-radius: 50px;">
+                    <img src="{{url_for('static',filename='images/advice3.png')}}" class="img-fluid rounded-start" style="height: 365px; width: 350px;margin-left: 30px;">
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body" style="background-color: rgb(247, 183, 170); border-radius: 50px;">
+                        <h3 class="card-title" style="background-color: red; color: white; border-radius: 50px; text-align: center; padding: 10px;"><b>Level 3 : Extreme Impact – Emotional Distress or Crisis</b></h3><hr>
+                        <p class="card-text">You may be experiencing <b>intense sadness, hopelessness, or thoughts of self-harm</b>.
+                        <h4>What You Should Do:</h4>
+                        <li>Talk to a counselor, therapist, or a trusted adult.</li>
+                        <li>Call a mental health helpline for immediate assistance.</li>
+                        <h4> Recommended Helplines:</h4>
+                        <li><strong>AASRA (India – Suicide Prevention):</strong> +91-9820466726 (24x7)</li>
+                        <li><strong>iCall – TISS:</strong> 9152987821 (Mon–Sat, 10am–8pm)</li>
+                        <li><strong>Vandrevala Foundation:</strong> 1860 266 2345 / 9999 666 555 (24x7)</li></p>
+                    </div>
+                </div>
+            </div>        
+        </div></div>
+    </div>
+</body>
+</html>
